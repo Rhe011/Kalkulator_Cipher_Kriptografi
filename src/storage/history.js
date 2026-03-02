@@ -1,5 +1,5 @@
 // src/storage/history.js
-const KEY = 'cipher-crypto-rhea:history:v1'
+const KEY = "cipher-crypto-rhea:history:v1"
 
 export function loadHistory() {
   try {

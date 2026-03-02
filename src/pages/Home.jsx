@@ -22,6 +22,9 @@ import {
   hillDecryptFromMatrix,
 } from "../ciphers/hill"
 
+// ✅ History storage
+import { loadHistory, saveHistory } from "../storage/history.js"
+
 const TABS = [
   { id: "caesar", name: "Caesar" },
   { id: "vigenere", name: "Vigenère" },
@@ -176,6 +179,24 @@ export default function Home() {
     return s
   }
 
+  // ✅ save one history entry
+  function pushHistory({ algo, mode, input, output, params }) {
+    const now = Date.now()
+    const entry = {
+      id: globalThis.crypto?.randomUUID?.() || `${now}-${Math.random().toString(16).slice(2)}`,
+      algo,
+      mode,
+      input,
+      output,
+      params: params ?? {},
+      at: now,
+    }
+
+    const prev = loadHistory()
+    const next = [entry, ...prev].slice(0, 200) // optional limit
+    saveHistory(next)
+  }
+
   function run() {
     try {
       setErr("")
@@ -230,6 +251,31 @@ export default function Home() {
       if (tab === "enigma") result = enigmaTransform(text, { rotorL, rotorM, rotorR, posL, posM, posR, ringL, ringM, ringR, plugboard })
 
       setOut(result)
+
+      // ✅ SAVE TO HISTORY (biar /history ga kosong)
+      const inputText =
+        tab === "hill"
+          ? (hillInputMode === "text" ? hillTextInput : hillMatrixInput)
+          : text
+
+      pushHistory({
+        algo: tab,
+        mode,
+        input: inputText,
+        output: result,
+        params: {
+          ...(tab === "caesar" ? { shift: caesarShift } : {}),
+          ...(tab === "vigenere" ? { key: vigKey } : {}),
+          ...(tab === "affine" ? { a, b } : {}),
+          ...(tab === "playfair" ? { key: pfKey } : {}),
+          ...(tab === "hill"
+            ? { n: hillN, keyMatrix: hillGrid, padChar: hillPadChar, inputMode: hillInputMode }
+            : {}),
+          ...(tab === "enigma"
+            ? { rotorL, rotorM, rotorR, posL, posM, posR, ringL, ringM, ringR, plugboard }
+            : {}),
+        },
+      })
     } catch (e) {
       setOut("")
       setHillCalc("")
@@ -309,7 +355,6 @@ export default function Home() {
                   <option value="encrypt">Encrypt</option>
                   <option value="decrypt">Decrypt</option>
                 </Select>
-                
               </div>
             </div>
 
@@ -328,7 +373,11 @@ export default function Home() {
           {tab === "caesar" && (
             <>
               <Label>Shift (0–25)</Label>
-              <Input type="number" value={caesarShift} onChange={(e) => setCaesarShift(e.target.value)} />
+              <Input
+                type="number"
+                value={caesarShift}
+                onChange={(e) => setCaesarShift(safeInt(e.target.value) === "" ? 0 : safeInt(e.target.value))}
+              />
             </>
           )}
 
@@ -343,12 +392,20 @@ export default function Home() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label>a</Label>
-                <Input type="number" value={a} onChange={(e) => setA(e.target.value)} />
+                <Input
+                  type="number"
+                  value={a}
+                  onChange={(e) => setA(safeInt(e.target.value) === "" ? 0 : safeInt(e.target.value))}
+                />
                 <Hint>a harus coprime 26.</Hint>
               </div>
               <div>
                 <Label>b</Label>
-                <Input type="number" value={b} onChange={(e) => setB(e.target.value)} />
+                <Input
+                  type="number"
+                  value={b}
+                  onChange={(e) => setB(safeInt(e.target.value) === "" ? 0 : safeInt(e.target.value))}
+                />
               </div>
             </div>
           )}
@@ -416,7 +473,10 @@ export default function Home() {
               <div className="grid gap-3 sm:grid-cols-2 mt-2">
                 <div>
                   <Label>Padding Char</Label>
-                  <Input value={hillPadChar} onChange={(e) => setHillPadChar((e.target.value || "X").slice(0, 1).toUpperCase())} />
+                  <Input
+                    value={hillPadChar}
+                    onChange={(e) => setHillPadChar((e.target.value || "X").slice(0, 1).toUpperCase())}
+                  />
                   <Hint>Dipakai jika panjang teks tidak kelipatan m. Default: X.</Hint>
                 </div>
 
