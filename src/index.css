@@ -1,0 +1,153 @@
+/* src/index.css */
+@import "tailwindcss";
+
+/* Palette reference:
+Van Dyke        #3D2B27
+Puce            #BF7185
+Pale Dogwood    #E2C2BC
+Rose Quartz     #A99FBF
+English Violet  #443C5E
+*/
+
+:root{
+  /* Background */
+  --bgTop: #443C5E;
+  --bgBottom: #3D2B27;
+
+  /* Text */
+  --text: #3D2B27;
+  --textOnDark: #F7F0EE;
+  --muted: #4E3E57;
+  --muted2:#6C5A78;
+  --mutedOnDark:#E8DDEB;
+
+  /* Surfaces (SOLID) */
+  --surface: #F7F0EE;
+  --surface2:#EEDAD5;
+  --surface3:#FFFFFF;
+  --surfaceBlue:#EFE8F4;
+  --surfacePink:#E2C2BC;
+  --surfaceAccent:#BF7185;
+
+  /* Border & shadow (SOLID) */
+  --border: #2F223F;
+  --borderSoft:#CDB2B0;
+  --shadow1:#2B1F34;
+  --shadow2:#3B2A4A;
+
+  /* Accents */
+  --primary: #443C5E;
+  --secondary:#A99FBF;
+  --danger: #BF7185;
+  --focus:#D9D2E6;
+
+  /* optional accent */
+  --accent: #E8CFAE;
+  --accentText: #3D2B27;
+
+  /* ✅ Hover colors (SOLID swap) */
+  --primaryHover: #332C4A;
+  --secondaryHover:#8E83A8;
+  --dangerHover:  #A85D70;
+  --ghostHover:   var(--surface2);
+
+  --r-lg: 18px;
+  --r-md: 14px;
+  --r-sm: 12px;
+
+  --gap: 26px;
+}
+
+*{
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+}
+
+html, body { min-height: 100%; height: auto; }
+
+html{
+  background: linear-gradient(180deg, var(--bgTop) 0%, var(--bgBottom) 100%);
+  background-attachment: fixed;
+}
+
+body{
+  background: transparent;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+::selection{
+  background: var(--focus);
+  color: var(--text);
+}
+
+/* =========================
+   Pill tabs (cipher buttons)
+   ========================= */
+.pilltab{
+  border-radius: var(--r-sm);
+  border: 1px solid var(--borderSoft);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 0 var(--shadow2);
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.12s ease;
+}
+
+.pilltab:hover{
+  background: var(--surface2); /* pink muda */
+  border-color: var(--danger);
+  transform: translateY(-1px);
+}
+
+.pilltabActive{
+  background: var(--danger);  /* pink solid */
+  border-color: var(--border);
+  color: #FFFFFF;
+  box-shadow: 0 6px 0 var(--shadow2);
+}
+
+.pilltabActive:hover{
+  background: var(--dangerHover); /* ✅ ganti warna solid, lebih kelihatan */
+  border-color: var(--border);
+  transform: translateY(-1px);
+}
+
+/* =========================
+   Buttons (all buttons)
+   ========================= */
+/* base */
+.btnBase{
+  border-radius: var(--r-md);
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.12s ease;
+}
+
+.btnBase:hover{
+  transform: translateY(-1px);
+}
+
+/* ✅ hover: swap solid colors (NO filter) */
+.btnPrimary:hover{
+  background: var(--primaryHover);
+  border-color: var(--primaryHover);
+}
+
+.btnSecondary:hover,
+.btnDanger:hover{
+  background: var(--dangerHover);
+  border-color: var(--dangerHover);
+}
+
+.btnSuccess:hover{
+  background: var(--secondaryHover);
+  border-color: var(--secondaryHover);
+}
+
+.btnGhost:hover{
+  background: var(--ghostHover);
+  border-color: var(--danger);
+  color: var(--text);
+}
+
+/* pressed */
+.btnBase:active{
+  transform: translateY(0px);
+}
