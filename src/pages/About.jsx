@@ -156,13 +156,27 @@ export default function About() {
       </div>
 
       <div className="flex justify-center">
-        <Card className="w-full max-w-[900px]" title="Rhea Alya Khaerunnisa" subtitle="Kriptografi C • NIM 21120123130088">
+        <Card className="w-full max-w-[900px]">
+          <div className="grid gap-0.5">
+            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[color:var(--text)]">
+              Rhea Alya Khaerunnisa
+            </div>
+            <div className="text-sm sm:text-base font-bold text-[color:var(--muted2)]">
+              NIM 21120123130088
+            </div>
+            <div className="text-sm sm:text-base font-bold text-[color:var(--primary)]">
+              Kriptografi C
+            </div>
+          </div>
 
           <Divider />
 
           <div className="grid gap-2">
             <div className="text-sm font-extrabold text-[color:var(--text)]">Tentang Aplikasi</div>
-            <p className="text-sm sm:text-base leading-relaxed text-[color:var(--muted)]" style={{ textAlign: "justify" }}>
+            <p
+              className="text-sm sm:text-base leading-relaxed text-[color:var(--muted)]"
+              style={{ textAlign: "justify" }}
+            >
               Website <b>CipherKu</b> dibuat untuk memenuhi penugasan mata kuliah kriptografi dan sebagai media latihan
               untuk memahami konsep cipher klasik. Aplikasi menyediakan kalkulator untuk Caesar, Vigenère, Affine, Playfair,
               Hill, dan Enigma, lengkap dengan dokumentasi singkat agar pengguna bisa mencoba proses enkripsi/dekripsi secara cepat
@@ -181,6 +195,7 @@ export default function About() {
             </div>
           </div>
         </Card>
+        
       </div>
 
       <Navbar cipherId="vigenere" />
